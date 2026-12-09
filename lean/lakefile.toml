@@ -1,0 +1,6 @@
+name = "polya_annuli_two_term"
+version = "0.1.0"
+defaultTargets = ["PolyaAnnuliTwoTerm"]
+
+[[lean_lib]]
+name = "PolyaAnnuliTwoTerm"

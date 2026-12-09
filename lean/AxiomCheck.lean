@@ -1,0 +1,19 @@
+import PolyaAnnuliTwoTerm
+
+#print axioms PolyaAnnuliTwoTerm.hockey_stick
+#print axioms PolyaAnnuliTwoTerm.sphHarmMult_decomp
+#print axioms PolyaAnnuliTwoTerm.angular_lifting_fubini
+#print axioms PolyaAnnuliTwoTerm.paired_am_gm_nat
+#print axioms PolyaAnnuliTwoTerm.LinOrdRing.eigenvalue_surplus_core
+#print axioms PolyaAnnuliTwoTerm.LinOrdRing.pointwise_stretch_core
+#print axioms PolyaAnnuliTwoTerm.lemmaB_const_le1
+#print axioms PolyaAnnuliTwoTerm.lemmaB_ramp_le1
+#print axioms PolyaAnnuliTwoTerm.lemmaB_const_ge1
+#print axioms PolyaAnnuliTwoTerm.lemmaB_ramp_ge1_resultant
+#print axioms PolyaAnnuliTwoTerm.lemmaBprime_const_ge1
+#print axioms PolyaAnnuliTwoTerm.lemmaBprime_W_ge1
+#print axioms PolyaAnnuliTwoTerm.lemmaBprime_ge1_resultant
+#print axioms PolyaAnnuliTwoTerm.telescoping_quadrature_assembly
+#print axioms PolyaAnnuliTwoTerm.case1_ball_comparison_assembly
+#print axioms PolyaAnnuliTwoTerm.confocal_annulus_area_excess_identity
+#print axioms PolyaAnnuliTwoTerm.confocal_monotone_gap

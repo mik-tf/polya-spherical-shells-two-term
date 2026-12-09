@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this paper or verification code, please cite it as below."
+title: "Explicit Uniform Two-Term Dirichlet Polya Inequalities for Spherical Shells and Aharonov-Bohm Annuli"
+type: article
+authors:
+  - family-names: "Perreault"
+    given-names: "Michaël"
+    orcid: "https://orcid.org/0009-0003-0017-7658"
+    affiliation: "Independent researcher"
+date-released: "2026-12-09"
+version: "1.0"
+repository-code: "https://github.com/mik-tf/polya-spherical-shells-two-term"
+license: "CC-BY-4.0"
+keywords:
+  - "Polya's conjecture"
+  - "Dirichlet eigenvalues"
+  - "spherical shells"
+  - "two-term spectral inequalities"
+  - "Aharonov-Bohm annuli"
+  - "Lean 4"
