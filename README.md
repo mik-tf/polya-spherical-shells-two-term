@@ -1,5 +1,7 @@
 # Explicit Uniform Two-Term Dirichlet Polya Inequalities for Spherical Shells and Aharonov-Bohm Annuli
 
+Concept DOI: https://doi.org/10.5281/zenodo.24991178
+
 Purely analytic proof of an explicit, non-asymptotic, uniform two-term Dirichlet Polya inequality for concentric spherical shells $A_{r,R}^d = \{x \in \mathbb{R}^d : r < |x| < R\}$ across every dimension $d \ge 2$ and every radius ratio $\rho = r/R \in (0, 1)$, answering the quantitative open questions posed in Section 7.4 of Yutian Li (arXiv:2610.27707, October 2026).
 
 ## Main Results

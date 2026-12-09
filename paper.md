@@ -22,6 +22,8 @@ header_title: "Uniform Two-Term Dirichlet Polya Bounds for Shells"
 
 **Keywords.** Polya's conjecture; Dirichlet eigenvalues; spherical shells; two-term spectral inequalities; Aharonov-Bohm annuli; inverse-action quadrature; Lean 4.
 
+*Version 1.0.1, 2026-12-09. Concept DOI: https://doi.org/10.5281/zenodo.24991178. This work is licensed under CC BY 4.0; the accompanying code is MIT-licensed.*
+
 # Introduction {#sec.intro}
 
 Let $\Omega \subset \mathbb{R}^d$ ($d \ge 2$) be a bounded open set with finite $d$-dimensional Lebesgue measure $|\Omega|$, and let $0 < \lambda_1^D(\Omega) \le \lambda_2^D(\Omega) \le \cdots$ be the eigenvalues of the Dirichlet Laplacian $-\Delta_\Omega^D$, repeated with multiplicity. The inclusive eigenvalue counting function is

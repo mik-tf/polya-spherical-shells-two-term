@@ -18,6 +18,8 @@ date_footer: "YYYY-MM-DD"
 header_title: "How Much Room Under Polya's Ceiling?"
 ---
 
+Version 1.0.1, 2026-12-09. Concept DOI: https://doi.org/10.5281/zenodo.24991178. This text is licensed under CC BY 4.0.
+
 **Abstract.** This companion introduction explains the main ideas and geometric meaning of *Explicit Uniform Two-Term Dirichlet Polya Inequalities for Spherical Shells and Aharonov-Bohm Annuli*. We describe how Polya's conjecture bounds the number of resonant notes a clamped drum can play, why spherical shells of arbitrary thickness posed an explicit quantitative challenge in October 2026, and how three simple geometric ideas establish a uniform safety margin across every dimension and every shell thickness at once.
 
 # Counting the notes of a hollow drum {#sec.drum-notes}
