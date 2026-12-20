@@ -547,23 +547,23 @@ theorem lemmaBprime_ge1_resultant (p q : Int) (hp : 0 ≤ p) (hq : 0 < q) :
     (P1 * p - P2 = p * q^2 * (512 * p^2 + 289 * q^2) ∧ 0 ≤ P1 * p - P2) ∧
     (0 < A4) ∧
     (0 < 2 * A4^2 - (2 * p^2 + q^2) * B4^2) := by
-  intro P1 Q P2 A4 B4
+  intro R1 Q R2 A4 B4
   have hu : 0 ≤ p^2 := int_sq_nonneg p
   have hv : 0 < q^2 := int_pow_pos hq 2
-  have hP2sq : P2^2 = p^2 * (512 * (p^2)^2 + 316 * p^2 * q^2 - 3 * (q^2)^2)^2 := by
-    dsimp only [P2]; grind
+  have hP2sq : R2^2 = p^2 * (512 * (p^2)^2 + 316 * p^2 * q^2 - 3 * (q^2)^2)^2 := by
+    dsimp only [R2]; grind
   have hA4_uv : A4 =
       2097152 * (p^2)^5 + 5210112 * (p^2)^4 * q^2 + 4358272 * (p^2)^3 * (q^2)^2 +
       1386176 * (p^2)^2 * (q^2)^3 + 122452 * p^2 * (q^2)^4 + 3592 * (q^2)^5 := by
-    dsimp only [A4]; rw [hP2sq]; dsimp only [P1, Q]
+    dsimp only [A4]; rw [hP2sq]; dsimp only [R1, Q]
     generalize p^2 = u; generalize q^2 = v; grind
   refine ⟨?_, ?_, ?_⟩
   · constructor
-    · dsimp only [P1, P2]; grind
+    · dsimp only [R1, R2]; grind
     · have h1 : 0 ≤ p * q^2 := Int.mul_nonneg hp (by omega)
       have h2 : 0 ≤ 512 * p^2 + 289 * q^2 := by omega
       have := Int.mul_nonneg h1 h2
-      dsimp only [P1, P2]; grind
+      dsimp only [R1, R2]; grind
   · rw [hA4_uv]
     have t0 : 0 ≤ (p^2)^5 := int_pow_nonneg hu 5
     have t1 : 0 ≤ (p^2)^4 * q^2 := Int.mul_nonneg (int_pow_nonneg hu 4) (by omega)
@@ -581,8 +581,8 @@ theorem lemmaBprime_ge1_resultant (p q : Int) (hp : 0 ≤ p) (hq : 0 < q) :
                      59463983392 * (p^2)^2 * (q^2)^4 +
                      1712275840 * p^2 * (q^2)^5 +
                      25804928 * (q^2)^6) := by
-      have hB4sq : B4^2 = 64 * P1^2 * P2^2 := by dsimp only [B4]; grind
-      rw [hB4sq, hA4_uv, hP2sq]; dsimp only [P1]
+      have hB4sq : B4^2 = 64 * R1^2 * R2^2 := by dsimp only [B4]; grind
+      rw [hB4sq, hA4_uv, hP2sq]; dsimp only [R1]
       generalize p^2 = u; generalize q^2 = v; grind
     rw [hexp]
     have t0 : 0 ≤ (p^2)^6 := int_pow_nonneg hu 6

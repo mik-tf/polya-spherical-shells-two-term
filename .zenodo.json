@@ -1,6 +1,6 @@
 {
   "title": "Explicit Uniform Two-Term Dirichlet Polya Inequalities for Spherical Shells and Aharonov-Bohm Annuli",
-  "version": "1.0.1",
+  "version": "1.1",
   "upload_type": "publication",
   "publication_type": "preprint",
   "related_identifiers": [
@@ -15,7 +15,7 @@
       "scheme": "url"
     }
   ],
-  "description": "Purely analytic proof of an explicit, non-asymptotic, uniform two-term Dirichlet Polya inequality for concentric spherical shells in every dimension d >= 2 and every radius ratio 0 < r/R < 1, together with uniform Aharonov-Bohm annulus bounds, individual eigenvalue surpluses, a radius-ratio-independent cubical perforation threshold, a non-asymptotic Polya range for confocal elliptic annuli, a 50-digit interval arithmetic verifier, and a standalone zero-Mathlib Lean 4 (v4.36.0) formalization.",
+  "description": "Analytic proof of an explicit, non-asymptotic, uniform two-term Dirichlet Polya inequality for concentric spherical shells in every dimension d >= 2 and every radius ratio 0 < r/R < 1, quantifying the qualitative theorem of Yutian Li (arXiv:2610.27707) with effective (non-sharp) constants, uniform Aharonov-Bohm annulus bounds, individual eigenvalue surpluses, a radius-ratio-independent cubical perforation threshold, a low-frequency Polya range for near-circular confocal elliptic annuli, a 50-digit outward-rounded interval arithmetic verifier, and a standalone zero-Mathlib Lean 4 (v4.36.0) formalization of the 17 discrete algebraic, combinatorial, and polynomial core lemmas.",
   "creators": [
     {
       "name": "Perreault, Michaël",

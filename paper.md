@@ -1,8 +1,8 @@
 ---
 title: "Explicit Uniform Two-Term Dirichlet Polya Inequalities for Spherical Shells and Aharonov-Bohm Annuli"
-description: "We prove an explicit, non-asymptotic, uniform two-term Dirichlet Polya inequality for concentric spherical shells in every dimension d >= 2 and every radius ratio 0 < r/R < 1, answering the quantitative open questions of Yutian Li (arXiv:2610.27707, October 2026), together with uniform Aharonov-Bohm bounds, individual eigenvalue surpluses, a radius-ratio-independent cubical perforation threshold, and a non-asymptotic Polya range for confocal elliptic annuli."
+description: "We prove an explicit, uniform two-term Dirichlet Polya inequality for concentric spherical shells in every dimension d >= 2 and radius ratio 0 < r/R < 1, quantifying Yutian Li (arXiv:2610.27707) with effective constants, Aharonov-Bohm and perforation corollaries, a low-frequency elliptic-annulus window, 50-digit interval checks, and Lean 4 algebraic-core verification."
 author: "Michaël Perreault"
-date: "2026-12-09"
+date: "2026-12-20"
 format: "article"
 mainfont: "Latin Modern Roman"
 mainfontoptions: "SmallCapsFont=Latin Modern Roman Caps"
@@ -18,11 +18,13 @@ date_footer: "YYYY-MM-DD"
 header_title: "Uniform Two-Term Dirichlet Polya Bounds for Shells"
 ---
 
-**Abstract.** We prove an explicit, non-asymptotic, uniform two-term Dirichlet Polya inequality for concentric spherical shells $A_{r,R}^d = \{x \in \mathbb{R}^d : r < |x| < R\}$ in every dimension $d \ge 2$ and for every radius ratio $\rho = r/R \in (0, 1)$, directly answering the quantitative open questions posed by Yutian Li (arXiv:2610.27707, October 2026). Specifically, we establish $N_D(A_{r,R}^d, \Lambda) \le L_{0,d} |A_{r,R}^d| \Lambda^{(d-1)/2} (\sqrt{\Lambda} - C(d,r,R))_+$ for all $\Lambda \ge 0$, with $C(d,r,R) = \kappa_d / (R(1 - (r/R)^d))$, where $\kappa_d$ is given in closed form, takes the direct value $\kappa_2^{\mathrm{dir}} = 2/225$ for planar annuli and Aharonov-Bohm annuli at arbitrary magnetic flux, exceeds $1/115$ uniformly for all $d \ge 2$, and approaches $3\pi/4$ as $d \to \infty$. This constant captures the exact $(R - r)^{-1}$ blow-up of the Weyl boundary term in the thin-shell limit $r \to R^-$ while converging to a strictly positive uniform constant $\kappa_d / R$ in the small-hole limit $r \to 0^+$. The proof is purely analytic and rests on three ingredients: a quantitative uniform translated-tail estimate $D_A(a,\alpha) > \frac{1}{450}(K - a)$ obtained via outer-branch slope pinching and an inner-branch Choquet extreme-ray quadrature bound, a four-line pointwise stretch inequality linking action drops to radial drops, and an exact truncation of the angular-lifting lemma. Four consequences follow: a uniform two-term bound for Aharonov-Bohm planar annuli, an explicit individual eigenvalue surplus $\sqrt{\lambda_k^D} > (k / (L_{0,d}|A_{r,R}^d|))^{1/d} + C(d,r,R)/d$ for all $k \ge 1$, a geometric threshold for finite cubical perforations independent of both cube positions and the inner radius $r$, and an explicit non-asymptotic Polya spectral range for near-circular confocal elliptic annuli. All algebraic, combinatorial, and polynomial cores are independently verified in standalone Lean 4 (v4.36.0) with zero sorrys and cross-checked with 50-digit outward-rounded interval arithmetic.
+Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
+
+**Abstract.** We prove an explicit, non-asymptotic, uniform two-term Dirichlet Polya inequality for concentric spherical shells $A_{r,R}^d = \{x \in \mathbb{R}^d : r < |x| < R\}$ in every dimension $d \ge 2$ and radius ratio $\rho = r/R \in (0, 1)$, quantifying Section 7.4 of Yutian Li's October 2026 preprint [Li26a]. Specifically, $N_D(A_{r,R}^d, \Lambda) \le L_{0,d} |A_{r,R}^d| \Lambda^{(d-1)/2} (\sqrt{\Lambda} - C(d,r,R))_+$ for all $\Lambda \ge 0$ with $C(d,r,R) = \kappa_d / (R(1 - (r/R)^d))$, where $\kappa_2^{\mathrm{dir}} = 2/225$, $\kappa_d > 1/115$ uniformly, and $\kappa_d \to 3\pi/4$ as $d \to \infty$. These constants are effective rather than sharp (cf. $c_{\mathrm{Weyl}}(B_1^2) = 2$), yet capture the exact $(R - r)^{-1}$ thin-shell scaling and positive ball limit $\kappa_d/R$. The proof is conditional on the spectral reduction, angular lifting, and translated-tail lemmas of [Li26a], adding outer-branch pinching, inner-branch Choquet quadrature ($D_A(a,\alpha) > \frac{1}{450}(K - a)$), a four-line pointwise stretch bound, and truncated angular lifting. Consequences include uniform Aharonov-Bohm annulus bounds, individual eigenvalue surpluses, a radius-ratio-independent cubical perforation threshold, and a low-frequency Polya window for near-circular confocal elliptic annuli. Standalone Lean 4 (`v4.36.0`, zero Mathlib, zero `sorry`) certifies 17 discrete algebraic, combinatorial, and polynomial core lemmas, while the continuous analysis and [Li26a] imports are proved on paper and corroborated by 50-digit interval arithmetic.
 
 **Keywords.** Polya's conjecture; Dirichlet eigenvalues; spherical shells; two-term spectral inequalities; Aharonov-Bohm annuli; inverse-action quadrature; Lean 4.
 
-*Version 1.0.1, 2026-12-09. Concept DOI: https://doi.org/10.5281/zenodo.24991178. This work is licensed under CC BY 4.0; the accompanying code is MIT-licensed.*
+*Version 1.1, 2026-12-20. Concept DOI: https://doi.org/10.5281/zenodo.24991178. This work is licensed under CC BY 4.0; the accompanying code is MIT-licensed.*
 
 # Introduction {#sec.intro}
 
@@ -52,7 +54,7 @@ Because Corollary 7.2 of [Li26a] relies on an unspecified asymptotic energy thre
 
 An arXiv, OpenAlex, Crossref, and Zenodo search conducted on 9 December 2026 confirmed that this quantitative problem remained open, alongside recent one-term and ball/cylinder developments [GMWZ26, DS26, TW26, Li26b, Lap97].
 
-In the present paper we resolve Section 7.4 of [Li26a] completely, in every dimension $d \ge 2$ and for every radius ratio $\rho = r/R \in (0, 1)$, by a purely analytic proof that uses no asymptotic threshold, no numerical eigenvalue list, and no computer-assisted domain subdivision.
+In the present paper we quantify Section 7.4 of [Li26a] in every dimension $d \ge 2$ and for every radius ratio $\rho = r/R \in (0, 1)$ by an explicit analytic proof that uses no asymptotic threshold, no numerical eigenvalue list, and no computer-assisted domain subdivision. Because our proof structurally imports the radial spectral reduction, angular-lifting lemma, translated-tail reduction, and inner-branch estimates of Yutian Li's October 2026 preprint [Li26a] (specifically Section 2.2, Lemma 3.1, Lemma 4.1, Lemmas 5.1--5.7, Corollary 5.2, and Corollary 7.3), Theorems 1--3 and Corollaries 1--3 are conditional on [Li26a]. The constants obtained here ($1/450$, $\kappa_2^{\mathrm{dir}} = 2/225$, and $\kappa_d > 1/115$) are effective lower bounds rather than sharp Weyl boundary constants, and Corollary 3 provides a low-frequency geometric comparison window rather than an all-frequency theorem for confocal elliptic annuli.
 
 ## Main results {#sec.main-results}
 
@@ -277,7 +279,9 @@ on $[0, \frac{1}{2}]$ (as $k(\tau) = \tau$). Thus claims (2) and (3) both reduce
   $$
   2A_4^2 - (2c_0^2 + 1)B_4^2 = 198642237440 c_0^{12} + 590138572800 c_0^{10} + 643674734592 c_0^8 + 311133102080 c_0^6 + 59463983392 c_0^4 + 1712275840 c_0^2 + 25804928 > 0
   $$
-  for all $c_0 \ge 0$ (all coefficients strictly positive; homogenized with prefactors in Lean 4 as `lemmaBprime_ge1_resultant`). $\square$
+  for all $c_0 \ge 0$ (all coefficients strictly positive; homogenized with prefactors in Lean 4 as `lemmaBprime_ge1_resultant`).
+
+Combining both regimes establishes claims (2) and (3) for all $l > \frac{3}{4}$ and completes the proof of Lemma 2.5. $\square$
 
 **Lemma 2.6 (Thin-shell inner slope cap for $\tau \in (1/2, 1)$).** *If $\rho \ge \frac{17}{20}$, then $2c < T$ and $w(2c) < \frac{9}{2}\, w_{\min}$.*
 
@@ -293,9 +297,19 @@ $$
 
 # Uniform Quadrature Deficit $Q_n \ge \frac{1}{220}(K - x(n))$ {#sec.qn-bound}
 
-We now assemble the cell bounds into a uniform lower bound on $Q_n = \sum_{j=1}^n (2 E_j - 1)$ for all $\mu > 1$, and pair it with the direct ball comparison for $0 \le \mu \le 1$. Figure 1 summarizes both the branch decomposition across the interface $t = c$ and the uniform normalized deficit across all radius ratios $\rho \in [0, 0.99]$.
+We now assemble the cell bounds of Section 2 into a uniform lower bound on $Q_n = \sum_{j=1}^n (2 E_j - 1)$ for all $\mu > 1$, and pair it with the direct ball comparison for $0 \le \mu \le 1$. Figure 1 summarizes both the branch decomposition across the interface $t = c$ and the uniform normalized deficit across all radius ratios $\rho \in [0, 0.99]$.
 
-![Left: Inverse action $x(t) = A^{-1}(t)$ for $\rho = 0.65, T = 5.2$, showing the convex outer branch ($t \le c$), the concave inner branch ($t \ge c$), the unique crossing cell $k_0$, and the three-quarter quadrature nodes $t_j = j - 1/4$. Right: Empirical infimum of $Q_n/(K - x(n))$ across radius ratios $\rho \in [0, 0.99]$ versus our purely analytic uniform lower bound $c_0 = 1/220$ and the regime split at $\rho_0 = 17/20$.](figures/fig1_telescoping_quadrature.png)
+```{=latex}
+\makeatletter\let\shsavedfps\fps@figure\def\fps@figure{H}\makeatother
+```
+
+![Left: Inverse action $x(t) = A^{-1}(t)$ for $\rho = 0.65, T = 5.2$, showing the convex outer branch ($t \le c$), the concave inner branch ($t \ge c$), the unique crossing cell $k_0$, and the three-quarter quadrature nodes $t_j = j - 1/4$. Right: Empirical infimum of $Q_n/(K - x(n))$ across radius ratios $\rho \in [0, 0.99]$ versus our analytic uniform lower bound $c_0 = 1/220$ and the regime split at $\rho_0 = 17/20$.](figures/fig1_telescoping_quadrature.png)
+
+```{=latex}
+\makeatletter\let\fps@figure\shsavedfps\makeatother
+```
+
+As Figure 1 illustrates, the convex outer branch and the concave inner branch meet at a single crossing cell $k_0$, while the empirical normalized deficit stays well above the analytic floor $c_0 = 1/220$ across both sides of the thin-shell split $\rho_0 = 17/20$. We now state and prove this uniform lower bound for all $\mu > 1$.
 
 **Proposition 3.1 (Uniform quadrature deficit for $\mu > 1$).** *For all $1 < \mu < K$ with $T = (K - \mu)/\pi > \frac{3}{4}$ and every integer $n$ with $1 \le n < T + \frac{1}{4}$,*
 $$
@@ -409,8 +423,10 @@ Taking square roots and integrating over $s \in [\rho, 1]$ gives $A(z_2) \ge \la
     Meanwhile, $K - x(t_*) \le \frac{t_*}{n}(K - x(n)) \le \frac{7}{4}(K - x(n))$ (trivially if $t_* = n$, and by outer concavity if $t_* = c > n$), so $Q_n \ge \frac{4}{7} c_0(K - x(t_*))$. Adding the two bounds yields $D_A(a, \alpha) > \frac{4}{7} c_0(K - a) > \frac{1}{450}(K - a)$.
   - *If $t_a > c$ and $\delta < \frac{4}{7} c_0$:* Since $n \ge 1$, $A(a)/A(x(n)) = 1 + \delta/n < 1 + \frac{4}{7} c_0$. Lemma 4.2 therefore gives $K - a \le 2(1 + \frac{4}{7} c_0)^2 (K - x(n))$, whence
     $$
-    D_A(a, \alpha) > Q_n \ge \frac{c_0}{2(1 + \frac{4}{7} c_0)^2}\,(K - a) = \frac{1}{442.29\ldots}(K - a) > \frac{1}{450}\,(K - a). \qquad \square
+    D_A(a, \alpha) > Q_n \ge \frac{c_0}{2(1 + \frac{4}{7} c_0)^2}\,(K - a) = \frac{1}{442.29\ldots}(K - a) > \frac{1}{450}\,(K - a).
     $$
+
+This inequality establishes the required lower bound for $D_A(a, \alpha)$ across all subcases of Case 2. Combining Cases 1 and 2 completes the proof of Theorem 1. $\square$
 
 # Truncated Angular Lifting and Proofs of Theorems 2 and 3 {#sec.thm2}
 
@@ -468,15 +484,31 @@ We verify properties (1)--(4) of Theorem 2:
    If the minimum is $\frac{1}{900}$, then for $d \ge 5$ this is at least $\frac{4}{900 e}\sqrt{\frac{\pi}{8}}\, 5^{3/2} > 0.0114 > \frac{1}{115}$. If the minimum is $\frac{3}{4}\pi g(1 - \frac{1}{d})$, using $\pi g(1 - t) \ge \frac{2}{3} t^{3/2}$ on $(0, 1]$ (since $\pi g(1 - t) = \int_0^t \arccos(1 - s)\,ds \ge \int_0^t \sqrt{s}\,ds = \frac{2}{3} t^{3/2}$, as $\arccos(1 - s) \ge \sqrt{2s} > \sqrt{s}$ on $(0, 1]$) gives $\kappa_d \ge \frac{4}{e}\sqrt{\frac{\pi}{8}}\cdot\frac{1}{2} = \frac{\sqrt{\pi}}{e\sqrt{2}} > 0.46 > \frac{1}{115}$.
 2. *Thin-shell limit:* $1 - \rho^d = (1 - \rho)\sum_{j=0}^{d-1} \rho^j \sim d(1 - \rho)$ as $\rho \to 1^-$, so $C(d, r, R) \sim \frac{\kappa_d}{d(R - r)}$.
 3. *Small-hole and ball limit:* Setting $\rho \to 0^+$ gives $C(d, r, R) \to \kappa_d / R$. Since Theorem 1 and Lemma 5.1 hold verbatim at $\mu = 0$ ($\rho = 0$), and the radial Bessel reduction holds for the Euclidean ball $B_R^d$ by [FLPS23] (cf. [Li26a, Section 2.2]), the proof applies identically to $B_R^d$.
-4. *Sub-ground-state margin:* Every eigenvalue $\lambda = K^2 / R^2$ satisfies $T = (1 - \rho)K/\pi \ge A(b) > \frac{3}{4}$, hence $\sqrt{\lambda_1^D(A_{r,R}^d)} > \frac{3\pi}{4(R - r)} \ge \frac{3\pi}{4 R(1 - \rho^d)} > \frac{\kappa_d}{R(1 - \rho^d)} = C(d, r, R)$. $\square$
+4. *Sub-ground-state margin:* Every eigenvalue $\lambda = K^2 / R^2$ satisfies $T = (1 - \rho)K/\pi \ge A(b) > \frac{3}{4}$, hence $\sqrt{\lambda_1^D(A_{r,R}^d)} > \frac{3\pi}{4(R - r)} \ge \frac{3\pi}{4 R(1 - \rho^d)} > \frac{\kappa_d}{R(1 - \rho^d)} = C(d, r, R)$.
+
+Together, properties (1)--(4) complete the proof of Theorem 2. $\square$
+
+Figure 2 displays the resulting dimensionless shift $R \cdot C(d, r, R) = \kappa_d / (1 - \rho^d)$ across shell aspect ratios and the certified growth of $\kappa_d$ across dimensions $d = 2$ to $d = 50$.
+
+```{=latex}
+\makeatletter\let\shsavedfps\fps@figure\def\fps@figure{!h}\makeatother
+```
 
 ![Left: Dimensionless two-term constant $R \cdot C(d, r, R) = \kappa_d / (1 - \rho^d)$ for $d = 2, 3, 4, 5$, displaying both the positive full-ball limit as $\rho \to 0^+$ and the exact $(R - r)^{-1}$ thin-shell blow-up as $\rho \to 1^-$. Right: Certified lower enclosures of $\kappa_d$ from $d = 2$ to $d = 50$, bounded uniformly below by $1/115$ and converging toward the asymptotic ceiling $3\pi/4 \approx 2.3562$.](figures/fig2_uniform_two_term_dimensions.png)
+
+```{=latex}
+\makeatletter\let\fps@figure\shsavedfps\makeatother
+```
+
+Having established Theorem 2 for spherical shells in all dimensions, we turn to the magnetic planar annulus case of Theorem 3, which uses the $\alpha$-uniformity of Theorem 1 directly at $a = 0$.
 
 *Proof of Theorem 3.* After rescaling to $R = 1$ with $K = R\sqrt{\Lambda}$ and $\mu = \rho K$, the spectral reduction of [Li26a, Section 2.2] gives $N(H_\alpha, K^2) \le \sum_{m \in \mathbb{Z}} q(|m + \alpha|)$. If $T = A(0) \le \frac{3}{4}$, then $q(|m + \alpha|) = 0$ for all $m \in \mathbb{Z}$, so $N(H_\alpha, K^2) = 0$. If $T > \frac{3}{4}$, then $q(0) \ge 1$ and Theorem 1 at $a = 0$ gives
 $$
 \frac{|A_{\rho,1}^2|}{4\pi} K^2 - N(H_\alpha, K^2) \ge 2\int_0^K A(z)\,dz - \sum_{m \in \mathbb{Z}} q(|m + \alpha|) = D_A(0, \alpha) > \frac{1}{450} K = \frac{|A_{\rho,1}^2|}{4\pi} K \cdot \frac{2}{225(1 - \rho^2)}.
 $$
 Rescaling back to outer radius $R$ proves Theorem 3. $\square$
+
+Table 1 records the outward-rounded 50-digit enclosures for $\kappa_d$ alongside the sharp two-term Weyl boundary constant $c_{\mathrm{Weyl}}(B_1^d)$ and the cubical perforation constant of Corollary 2.
 
 | $d$ | Certified $\kappa_d$ | $c_{\mathrm{Weyl}}(B_1^d)$ | Perforation $\kappa_d \omega_d / (d^{3/2}\pi)$ |
 |----:|--------------------:|----------:|----------------:|
@@ -490,7 +522,9 @@ Rescaling back to outer radius $R$ proves Theorem 3. $\square$
 | 20 | $[0.21554491,\, 0.21761876]$ | $56.7546$ | $> 1.979 \times 10^{-5}$ |
 | 50 | $[0.66608759,\, 0.68273443]$ | $222.6672$ | $> 1.037 \times 10^{-16}$ |
 
-*Table 1. Outward-rounded 50-digit enclosures for $\kappa_d$ (`code/verify_all.py`), alongside the sharp Weyl boundary constant $c_{\mathrm{Weyl}}(B_1^d)$ and the explicit radius-ratio-independent cubical perforation constant of Corollary 2. Asterisks ($*$) at $d = 2$ denote the direct untruncated constant $\kappa_2^{\mathrm{dir}} = \frac{2}{225}$ (the truncated enclosure gives $> 3.116 \times 10^{-3}$).*
+: Outward-rounded 50-digit enclosures for $\kappa_d$ (`code/verify_all.py`), alongside the sharp Weyl boundary constant $c_{\mathrm{Weyl}}(B_1^d)$ and the explicit radius-ratio-independent cubical perforation constant of Corollary 2. Asterisks ($*$) at $d = 2$ denote the direct untruncated constant $\kappa_2^{\mathrm{dir}} = \frac{2}{225}$ (the truncated enclosure gives $> 3.116 \times 10^{-3}$).
+
+Table 1 makes explicit the gap between our effective lower bound $\kappa_d$ and the sharp two-term Weyl boundary constant $c_{\mathrm{Weyl}}(B_1^d)$: at $d = 2$ the direct constant $\kappa_2^{\mathrm{dir}} = 2/225 \approx 0.00889$ sits roughly two orders of magnitude below $c_{\mathrm{Weyl}}(B_1^2) = 2$, and as $d \to \infty$ the bounded limit $3\pi/4$ trails the $O(d^{3/2})$ growth of $c_{\mathrm{Weyl}}(B_1^d)$, while the perforation constant decays rapidly with $\omega_d$. These numbers confirm that Theorem 2 provides an effective, non-asymptotic uniform margin rather than a sharp two-term constant.
 
 # Proofs of Corollaries 1, 2, and 3 {#sec.corollaries}
 
@@ -536,8 +570,16 @@ because multiplying $b_2(a_2 - b_2) - b_1(a_1 - b_1)$ by $(a_1 + b_1)(a_2 + b_2)
 
 Although every theorem in this paper has a complete, self-contained analytic proof, we independently verified its algebraic/combinatorial skeleton and all numerical constants using two complementary mechanical checks:
 
-1. **Standalone Lean 4 formalization (`v4.36.0`, zero Mathlib, zero `sorry`).** The Lean 4 library `PolyaAnnuliTwoTerm` formalizes 17 core theorems across three modules (`Combinatorics.lean`, `PolynomialCerts.lean`, `Assembly.lean`): the hockey-stick identity and spherical-harmonic multiplicity decomposition for all $d \ge 3$ (`sphHarmMult_decomp`, `angular_lifting_fubini`), the paired AM-GM lattice bound (`paired_am_gm_nat`), the homogenized rational/integer polynomial certificates of Lemma 2.4 (`lemmaB_const_le1`, `lemmaB_ramp_le1`, `lemmaB_const_ge1`, `lemmaB_ramp_ge1_resultant`) and Lemma 2.5 for $l \ge 1$ (`lemmaBprime_const_ge1`, `lemmaBprime_W_ge1`, `lemmaBprime_ge1_resultant`, each homogenized over $p, q \in \mathbb{Z}$ with $q > 0$, including all prefactors), the pointwise stretch core (`pointwise_stretch_core`), the thin-shell telescoping quadrature assembly (`telescoping_quadrature_assembly`), the Case 1 ball-comparison assembly (`case1_ball_comparison_assembly`), the all-dimension Corollary 1 induction (`eigenvalue_surplus_core`), and the exact Corollary 3 confocal area-excess identity and strict gap (`confocal_annulus_area_excess_identity`, `confocal_monotone_gap`). Running `lake build` and `lake env lean -DwarningAsError=true AxiomCheck.lean` succeeds cleanly with zero warnings, zero `sorry`, zero `native_decide`, and only the standard Lean axioms `[propext, Classical.choice, Quot.sound]`.
+1. **Standalone Lean 4 formalization (`v4.36.0`, zero Mathlib, zero `sorry`).** The Lean 4 library `PolyaAnnuliTwoTerm` formalizes 17 core theorems across three modules (`Combinatorics.lean`, `PolynomialCerts.lean`, `Assembly.lean`): the hockey-stick identity and spherical-harmonic multiplicity decomposition for all $d \ge 3$ (`sphHarmMult_decomp`, `angular_lifting_fubini`), the paired AM-GM lattice bound (`paired_am_gm_nat`), the homogenized rational/integer polynomial certificates of Lemma 2.4 (`lemmaB_const_le1`, `lemmaB_ramp_le1`, `lemmaB_const_ge1`, `lemmaB_ramp_ge1_resultant`) and Lemma 2.5 for $l \ge 1$ (`lemmaBprime_const_ge1`, `lemmaBprime_W_ge1`, `lemmaBprime_ge1_resultant`, each homogenized over $p, q \in \mathbb{Z}$ with $q > 0$, including all prefactors), the pointwise stretch core (`pointwise_stretch_core`), the thin-shell telescoping quadrature assembly (`telescoping_quadrature_assembly`), the Case 1 ball-comparison assembly (`case1_ball_comparison_assembly`), and the Corollary 1 induction (`eigenvalue_surplus_core`). For Corollary 3, the library also proves the confocal-annulus monotonicity gap `confocal_monotone_gap` and the exact area-excess identity `confocal_annulus_area_excess_identity`. Running `lake build` and `lake env lean -DwarningAsError=true AxiomCheck.lean` succeeds cleanly with zero warnings, zero `sorry`, zero `native_decide`, and only the standard Lean axioms `[propext, Classical.choice, Quot.sound]`.
 2. **Outward-rounded 50-digit interval arithmetic (`code/verify_all.py`).** Using `mpmath.iv` at 50 decimal digits of working precision (with zero floating-point comparisons in any certified assertion), `verify_all.py` independently certifies every rational and trigonometric inequality in Sections 2--5: the outer pinch ratio, the ball secant and vertex checks, the Lemma 2.4 ($c_0^2 \le \frac{1}{60}$ and $c_0^2 \ge \frac{1}{60}$) arithmetic bounds, Lemma 2.5 on $[0, \frac{1}{4}]$ (1000 subintervals) plus a 201-point radical cross-check for $l \ge 1$, Lemma 2.6 over 200 subintervals covering $(0, \frac{5}{9}]$, all Cases A--D rational and interval bounds (including both $T > 1$ and $T \in (\frac{3}{4}, 1]$ in Case D.3), the $c_0 = \frac{1}{220} \to c_1 = \frac{1}{450}$ conversion, the universal floor $\kappa_d > \frac{1}{115}$ for $d = 2, 3, 4$ and $d \ge 5$, and every $\kappa_d$ enclosure and cubical perforation constant in Table 1.
+
+The verification architecture therefore partitions the proof into three distinct trust layers. Lean 4 (`v4.36.0`) formally certifies the 17 discrete algebraic, combinatorial, and homogenized polynomial core lemmas in `Combinatorics.lean`, `PolynomialCerts.lean`, and `Assembly.lean`, with zero reliance on Mathlib or `sorry`. The continuous calculus (including the Stieltjes Choquet representation and real-variable monotonicity checks) and the imported spectral reduction and translated-tail results from [Li26a] are proved analytically on paper, with every rational, polynomial, and trigonometric inequality corroborated by 50-digit outward-rounded interval arithmetic in `code/verify_all.py`.
+
+# Concluding remarks {#sec.concluding}
+
+This paper quantifies Section 7.4 of [Li26a] by establishing explicit, non-asymptotic, uniform two-term Dirichlet Polya inequalities for concentric spherical shells in every dimension $d \ge 2$ and every radius ratio $\rho \in (0, 1)$, together with uniform Aharonov-Bohm bounds and explicit eigenvalue and perforation corollaries. Because the proof structurally imports the radial spectral reduction, angular-lifting lemma, translated-tail reduction, inner-branch concavity, and perforation bracketing of Yutian Li's October 2026 preprint [Li26a], the validity of Theorems 1--3 and Corollaries 1--3 is conditional on the correctness of those imported results. The resulting constants ($1/450$, $\kappa_2^{\mathrm{dir}} = 2/225$, and $\kappa_d > 1/115$) are effective lower bounds rather than sharp Weyl boundary constants, trading sharpness for complete uniformity across radius ratios and dimensions while preserving the exact $(R - r)^{-1}$ thin-shell scaling and positive full-ball limit.
+
+The scope of Corollary 3 is likewise narrower than the all-frequency theorems for circular shells and Aharonov-Bohm annuli: the circular-annulus vertical-stretch embedding certifies Polya's inequality on confocal elliptic annuli only across an explicit low-frequency spectral window scaling as $e_2^{-4}$ and $(1 - (b_1/b_2)^2)^{-2}$, not at arbitrarily large frequencies. Across the entire paper, Lean 4 certification covers the discrete algebraic, combinatorial, and polynomial cores, while the continuous analysis rests on the written proof and 50-digit interval arithmetic corroboration.
 
 # Code and data {#sec.code .unnumbered}
 
@@ -560,3 +602,11 @@ Claude (Anthropic) and Gemini (Google) were used in December 2026, under the aut
 - **[Li26b]** Y. Li, *Polya's conjecture for Neumann eigenvalues of spherical shells*, preprint, arXiv:2610.31464v1 (22 October 2026).
 - **[Pol61]** G. Polya, *On the eigenvalues of vibrating membranes*, Proc. London Math. Soc. (3) **11** (1961), 419--433, doi:10.1112/plms/s3-11.1.419.
 - **[TW26]** Q. Tang and Z. Wang, *Strict Dirichlet Polya inequality for simply connected planar domains*, preprint, arXiv:2610.13139v1 (9 October 2026).
+
+# Version history {#sec.version-history .unnumbered}
+
+**Version 1.1 (20 December 2026).** Clarified the structural dependence of Theorems 1--3 and Corollaries 1--3 on the October 2026 preprint [Li26a], explicitly framed the constants ($1/450$, $\kappa_2^{\mathrm{dir}} = 2/225$, $\kappa_d > 1/115$) as effective rather than sharp compared with $c_{\mathrm{Weyl}}(B_1^d)$, clarified the low-frequency scope of Corollary 3, and delineated the three-layer trust boundary between Lean 4 algebraic/combinatorial cores, 50-digit interval arithmetic, and the written analytic proof. Added the canonical Page-1 ORCID line, Pandoc caption and post-table discussion for Table 1, closing prose for Sections 4 and 7, Concluding remarks, and pinned figure placement; renamed local tactic binders in `lean/PolyaAnnuliTwoTerm/PolynomialCerts.lean` without altering any theorem statement, and rebuilt both PDFs. No theorem, constant, or interval certificate changed.
+
+**Version 1.0.1 (9 December 2026).** Added the Zenodo Concept DOI (`10.5281/zenodo.24991178`) to the manuscript, metadata, and repository records.
+
+**Version 1.0 (9 December 2026).** Initial public release.

@@ -2,7 +2,7 @@
 title: "How Much Room Under Polya's Ceiling? Uniform Two-Term Bounds for Rings and Spherical Shells"
 description: "A plain-language companion introduction to Explicit Uniform Two-Term Dirichlet Polya Inequalities for Spherical Shells and Aharonov-Bohm Annuli."
 author: "Michaël Perreault"
-date: "2026-12-09"
+date: "2026-12-20"
 format: "article"
 mainfont: "Latin Modern Roman"
 mainfontoptions: "SmallCapsFont=Latin Modern Roman Caps"
@@ -18,9 +18,11 @@ date_footer: "YYYY-MM-DD"
 header_title: "How Much Room Under Polya's Ceiling?"
 ---
 
-Version 1.0.1, 2026-12-09. Concept DOI: https://doi.org/10.5281/zenodo.24991178. This text is licensed under CC BY 4.0.
+**Abstract.** This companion introduction explains the main ideas and geometric meaning of *Explicit Uniform Two-Term Dirichlet Polya Inequalities for Spherical Shells and Aharonov-Bohm Annuli*. We describe how Polya's conjecture bounds the number of resonant notes a clamped drum can play, why spherical shells of arbitrary thickness posed an explicit quantitative challenge in October 2026, and how three simple geometric ideas establish an effective uniform safety margin across every dimension and every shell thickness at once.
 
-**Abstract.** This companion introduction explains the main ideas and geometric meaning of *Explicit Uniform Two-Term Dirichlet Polya Inequalities for Spherical Shells and Aharonov-Bohm Annuli*. We describe how Polya's conjecture bounds the number of resonant notes a clamped drum can play, why spherical shells of arbitrary thickness posed an explicit quantitative challenge in October 2026, and how three simple geometric ideas establish a uniform safety margin across every dimension and every shell thickness at once.
+**Keywords.** Polya's conjecture; Dirichlet eigenvalues; spherical shells; two-term spectral inequalities; Aharonov-Bohm annuli; effective constants.
+
+*Version 1.1, 2026-12-20. Concept DOI: https://doi.org/10.5281/zenodo.24991178. This text is licensed under CC BY 4.0.*
 
 # Counting the notes of a hollow drum {#sec.drum-notes}
 
@@ -70,15 +72,17 @@ How does a purely hand-checkable analytic proof capture every shape from a pinho
 2. **A four-line pointwise stretch inequality.** To pass from cell endpoints $x(n)$ to arbitrary angular-momentum cutoffs $a$, we write the shell action $A(z)$ as a one-dimensional average of quarter-circles over radii $L \in [\mu, K]$. Comparing two radii pointwise inside that integral proves in four lines of algebra that an action ratio $\le \lambda$ forces a radial-drop ratio $\le 2\lambda^2$, converting the cell sum into the uniform tail bound $D_A(a, \alpha) > \frac{1}{450}(K - a)$.
 3. **Truncate the action before lifting to higher dimensions.** Instead of summing discrete tail bounds term by term and losing the discretization slack, we clip the radial action $A(z)$ at height $\frac{1}{900}$ and feed the clipped function $B(z) = (A(z) - \frac{1}{900})_+$ directly into the angular-lifting lemma. Because $A(uK)/T$ is always at least its full-ball profile $\pi g(u)$ regardless of the hole size $\rho$, the energy factor $K^{d-1}$ pulls out cleanly in every dimension $d \ge 2$.
 
+These three ingredients operate directly on top of the radial-reduction and angular-lifting framework of Yutian Li's October 2026 preprint [Li26a], so the uniform inequalities are conditional on that foundation. The resulting constants are effective lower bounds rather than sharp two-term Weyl constants, trading sharpness for closed-form uniformity across every shell thickness and dimension.
+
 # What the uniform constant gives us {#sec.consequences}
 
 An explicit formula for $C(d, r, R)$ immediately turns qualitative statements into concrete geometric guarantees:
 
 - **Every resonant note sits measurably above Weyl's prediction.** In every dimension $d \ge 2$ and for every shell $A_{r,R}^d$, the $k$-th frequency satisfies $\sqrt{\lambda_k^D} > (k / (L_{0,d}|A_{r,R}^d|))^{1/d} + C(d, r, R)/d$ for every $k \ge 1$.
 - **Punching cubical holes never loses its budget in thin shells.** When multiplying $C(d, r, R)$ by the shell volume $|A_{r,R}^d| = \omega_d R^d (1 - (r/R)^d)$, the thickness factor $1 - (r/R)^d$ cancels identically. One can punch arbitrarily placed disjoint cubical holes of total $(d-1)$-volume up to $\frac{\kappa_d \omega_d}{d^{3/2}\pi} R^{d-1}$ -- a positive threshold depending only on $d$ and the outer radius $R$, even for very thin shells.
-- **Near-circular confocal elliptic rings inherit a certified Polya range.** Stretching a confocal elliptic annulus $E_{\xi_1,\xi_2}$ vertically embeds it inside a circular annulus with an exact three-line area-excess identity. Our two-term circular margin absorbs that area excess cleanly across all energies up to $\Lambda \le \frac{16}{450^2 a_2^2 e_2^4 (1 - (b_1/b_2)^2)^2}$, a range that widens without bound as the elliptic ring becomes thin.
+- **Near-circular confocal elliptic rings inherit a low-frequency Polya window.** Stretching a confocal elliptic annulus $E_{\xi_1,\xi_2}$ vertically embeds it inside a circular annulus with an exact three-line area-excess identity. Our two-term circular margin absorbs that area excess across a low-frequency window $\Lambda \le \frac{16}{450^2 a_2^2 e_2^4 (1 - (b_1/b_2)^2)^2}$, which widens as the elliptic ring becomes thin while stopping short of an all-frequency theorem.
 
-To make verification effortless, the companion repository includes a 50-digit outward-rounded interval checker (`code/verify_all.py`) and a standalone, zero-Mathlib Lean 4 (`v4.36.0`) formalization of the combinatorial lifting, polynomial certificates, and algebraic assembly with zero `sorry`s.
+To make verification straightforward, the companion repository includes a 50-digit outward-rounded interval checker (`code/verify_all.py`) and a standalone, zero-Mathlib Lean 4 (`v4.36.0`) formalization of the 17 discrete combinatorial, polynomial, and algebraic core lemmas with zero `sorry`s, while the continuous analysis and imported lemmas of [Li26a] are proved on paper.
 
 # Use of AI {#sec.ai .unnumbered}
 
